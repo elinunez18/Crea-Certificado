@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Certificados - TEMA 3</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <!-- SECCIÓN DE FORMULARIO -->
+        <div class="seccion-formulario">
+            <div class="titulo-seccion">
+                <h1>📋 Generador de Certificados</h1>
+                <p>Completa los datos abajo para generar tu certificado personalizado</p>
+            </div>
+
+            <form id="formulario-certificado" class="formulario">
+                <div class="grupo-formulario">
+                    <label for="inputNombre">Nombre del Participante *</label>
+                    <input 
+                        type="text" 
+                        id="inputNombre" 
+                        placeholder="Ej: Juan Daniel Pérez García" 
+                        required
+                        autocomplete="off"
+                    >
+                    <span class="error-mensaje" id="errorNombre"></span>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="inputCurso">Nombre del Curso *</label>
+                    <input 
+                        type="text" 
+                        id="inputCurso" 
+                        placeholder="Ej: Desarrollo Web Profesional" 
+                        required
+                        autocomplete="off"
+                    >
+                    <span class="error-mensaje" id="errorCurso"></span>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="inputFecha">Fecha de Finalización *</label>
+                    <input 
+                        type="date" 
+                        id="inputFecha" 
+                        required
+                    >
+                    <span class="error-mensaje" id="errorFecha"></span>
+                </div>
+
+                <div class="grupo-botones">
+                    <button type="reset" class="boton boton-secundario" id="btnLimpiar">
+                        🔄 Limpiar Formulario
+                    </button>
+                    <button type="button" class="boton boton-generar" id="btnGenerar">
+                        ✓ Generar Certificado
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SECCIÓN DE VISTA PREVIA -->
+        <div class="seccion-previa">
+            <h2>Vista Previa del Certificado</h2>
+            
+            <div class="contenedor-certificado">
+                <div id="certificado" class="certificado">
+                    <!-- Decoración superior -->
+                    <div class="decoracion-superior">
+                        <div class="linea-decorativa"></div>
+                        <span class="icono-decorativo">⭐</span>
+                        <div class="linea-decorativa"></div>
+                    </div>
+
+                    <!-- Contenido principal -->
+                    <h1 class="titulo-certificado">CERTIFICADO</h1>
+                    
+                    <p class="texto-presentacion">
+                        Se certifica que
+                    </p>
+
+                    <h2 id="nombre" class="nombre-participante">
+                        [Nombre del Participante]
+                    </h2>
+
+                    <p class="texto-presentacion">
+                        ha completado satisfactoriamente el curso de
+                    </p>
+
+                    <h3 id="curso" class="nombre-curso">
+                        [Nombre del Curso]
+                    </h3>
+
+                    <p class="texto-presentacion">
+                        el día
+                    </p>
+
+                    <p id="fecha" class="fecha-certificado">
+                        [DD/MM/YYYY]
+                    </p>
+
+                    <!-- Decoración inferior -->
+                    <div class="decoracion-inferior">
+                        <div class="linea-decorativa"></div>
+                        <span class="icono-decorativo">⭐</span>
+                        <div class="linea-decorativa"></div>
+                    </div>
+
+                    <!-- Firma y sello -->
+                    <div class="firma-seccion">
+                        <div class="firma-elementos">
+                            <div class="linea-firma"></div>
+                            <p class="texto-firma">Firma Autorizada</p>
+                        </div>
+                        <div class="firma-elementos">
+                            <div class="sello-circular">
+                                <span class="texto-sello">CERTIFICADO</span>
+                            </div>
+                        </div>
+                        <div class="firma-elementos">
+                            <div class="linea-firma"></div>
+                            <p class="texto-firma">Fecha de Emisión</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grupo-botones-export">
+                <button id="btnDescargarPDF" class="boton boton-exportar">
+                    📥 Descargar PDF
+                </button>
+                <button id="btnImprimir" class="boton boton-imprimir">
+                    🖨️ Imprimir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script para html2pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Script de aplicación -->
+    <script src="js/app.js"></script>
+</body>
+</html>
